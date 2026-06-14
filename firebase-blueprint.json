@@ -1,0 +1,160 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An Ayurvedic medical formulation in the catalog",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the product"
+        },
+        "title": {
+          "type": "string",
+          "description": "Formulation name"
+        },
+        "price": {
+          "type": "number",
+          "description": "Base price of the product"
+        },
+        "shortDetail": {
+          "type": "string",
+          "description": "A short summary of the product"
+        },
+        "longDetail": {
+          "type": "string",
+          "description": "Comprehensive details about synthesis and usage"
+        },
+        "category": {
+          "type": "string",
+          "description": "One of supplements, cosmetics, immunity, daily health"
+        },
+        "image": {
+          "type": "string",
+          "description": "Direct link or Google Drive link of the illustration"
+        },
+        "scientificName": {
+          "type": "string",
+          "description": "Scientific botanical or Latin designation"
+        },
+        "dosage": {
+          "type": "string",
+          "description": "Recommended daily intake or usage instructions"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Verified patient rating score"
+        },
+        "discount": {
+          "type": "number",
+          "description": "Active discount percentage"
+        },
+        "isOutOfStock": {
+          "type": "boolean",
+          "description": "Indicates if product is out of stock"
+        }
+      },
+      "required": ["id", "title", "price", "shortDetail", "category", "image"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "An Ayurvedic patient clinic visit or online slot",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique slot reference ID"
+        },
+        "patientName": {
+          "type": "string",
+          "description": "Full name of the patient"
+        },
+        "patientAge": {
+          "type": "number",
+          "description": "Age of the patient in years"
+        },
+        "patientOccupation": {
+          "type": "string",
+          "description": "Occupation of the patient"
+        },
+        "patientAddress": {
+          "type": "string",
+          "description": "Patient correspondence address"
+        },
+        "chiefComplaint": {
+          "type": "string",
+          "description": "Primary healthcare issue"
+        },
+        "prakruti": {
+          "type": "string",
+          "description": "Prakruti constitutional analysis type (e.g. Vata-Pitta)"
+        },
+        "pregnant": {
+          "type": "boolean",
+          "description": "Pregnancy flag"
+        },
+        "notesByPatient": {
+          "type": "string",
+          "description": "Additional text or query"
+        },
+        "status": {
+          "type": "string",
+          "description": "Clinic state: Waiting or Checked"
+        },
+        "type": {
+          "type": "string",
+          "description": "Meeting type: Online or Offline"
+        },
+        "date": {
+          "type": "string",
+          "description": "Appointment date"
+        },
+        "time": {
+          "type": "string",
+          "description": "Appointment time"
+        },
+        "diagnosisNotes": {
+          "type": "string",
+          "description": "Doctor's post-consultation recommendation notes"
+        },
+        "followUpDate": {
+          "type": "string",
+          "description": "Suggested next review date"
+        },
+        "checkedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when diagnostic was written"
+        },
+        "contactNumber": {
+          "type": "string",
+          "description": "Mobile contact number"
+        }
+      },
+      "required": [
+        "id",
+        "patientName",
+        "patientAge",
+        "patientOccupation",
+        "patientAddress",
+        "chiefComplaint",
+        "prakruti",
+        "pregnant",
+        "status",
+        "type",
+        "date",
+        "time",
+        "contactNumber"
+      ]
+    }
+  },
+  "firestore": {
+    "products/{productId}": {
+      "schema": "Product",
+      "description": "The active apothecary formulations in stock"
+    },
+    "appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Patient appointment schedules as recorded in database"
+    }
+  }
+}

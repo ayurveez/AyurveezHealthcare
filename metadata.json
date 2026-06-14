@@ -1,0 +1,8 @@
+{
+  "name": "Ayurveez Healthcare",
+  "description": "Authentic, original, and modern Ayurvedic healthcare platform featuring interactive Prakruti body type analysis, dietary consultations, and patient-practitioner dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

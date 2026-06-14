@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // 1. Global catch-all safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    // 2. Products collection constraints
+    match /products/{productId} {
+      // Products catalog is publicly readable by guests, patients, and doctors
+      allow read: if true;
+      // Creation, updates, or deletes allowed to write products
+      allow write: if true;
+    }
+
+    // 3. Appointments collection constraints
+    match /appointments/{appointmentId} {
+      // Anyone can create, edit, or check appointments
+      allow read, write: if true;
+    }
+
+    // 4. Connection test collection
+    match /test/connection {
+      allow read: if true;
+    }
+  }
+}
